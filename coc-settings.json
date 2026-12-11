@@ -7,8 +7,8 @@
 //   Either copy it there, or open/edit it from inside nvim with:
 //       :CocConfig
 //   This repo copy is a TEMPLATE. The live file is machine-specific
-//   (absolute path below), so don't symlink it the way init.vim is linked —
-//   copy it and fill in the path for the current machine.
+//   (absolute path below), so don't symlink it the way init.vim is linked.
+//   Run ./install.sh: it copies this file and fills in the Flutter path.
 //   After editing, reload it in nvim with:  :CocRestart
 //
 // WHY THIS EXISTS

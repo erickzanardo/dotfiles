@@ -11,8 +11,6 @@ Plug 'vim-airline/vim-airline'
 Plug 'ap/vim-css-color'
 
 Plug 'dart-lang/dart-vim-plugin'
-Plug 'natebosch/vim-lsc'
-Plug 'natebosch/vim-lsc-dart'
 
 Plug 'Xuyuanp/nerdtree-git-plugin'
 Plug 'neoclide/coc.nvim', {'branch': 'release'}
@@ -26,7 +24,6 @@ Plug 'prettier/vim-prettier', {
 
 Plug 'ghifarit53/tokyonight-vim'
 Plug 'vim-test/vim-test'
-Plug 'github/copilot.vim'
 
 call plug#end()
 
@@ -238,9 +235,6 @@ command VTerm vsplit term://bash
 " Relative number
 set relativenumber
 
-" We use coc for autocomplete
-let g:lsc_enable_autocomplete = v:false
-
 " Flutter helpers
 xmap <leader>a  <Plug>(coc-codeaction-selected)
 nmap <leader>a  <Plug>(coc-codeaction-selected)
@@ -251,9 +245,16 @@ command FBuildRunner !flutter packages pub run build_runner build
 command FCoverage !flutter test --coverage && lcov --remove coverage/lcov.info '**/*.g.dart' -o coverage/lcov.info --ignore-errors unused && lcov --remove coverage/lcov.info '**/*.gen.dart' -o coverage/lcov.info --ignore-errors unused && genhtml coverage/lcov.info -o coverage/html && open coverage/html/index.html
 command DFCoverage !dart test --coverage=coverage && dart pub global run coverage:format_coverage --lcov --in=coverage --out=coverage/lcov.info --packages=.dart_tool/package_config.json --report-on=routes && genhtml coverage/lcov.info -o coverage/html && open coverage/html/index.html
 
-" LSC proxy commands
-command GoToDef :LSClientGoToDefinitionSplit
+" Dart/Flutter LSP commands (coc + coc-flutter)
+command GoToDef :call CocAction('jumpDefinition', 'split')
 command GoToSuper :CocCommand flutter.gotoSuper
-command FindRef :LSClientFindReferences
+command FindRef :call CocAction('jumpReferences')
 
 command GG :wqa
+
+" coc-flutter needs ~/.config/nvim/coc-settings.json with "flutter.sdk.path",
+" otherwise the Dart LSP silently never starts (no autocomplete).
+" Run ~/projects/dotfiles/install.sh on a new machine to create it.
+if !filereadable(expand('~/.config/nvim/coc-settings.json'))
+  autocmd VimEnter * echohl WarningMsg | echom 'coc-settings.json missing: Dart LSP will not start. Run ~/projects/dotfiles/install.sh' | echohl None
+endif
